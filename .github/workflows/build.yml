@@ -2,6 +2,8 @@ name: Build
 
 on:
   push:
+    branches:
+      - main
   pull_request:
 
 jobs:
@@ -11,10 +13,22 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v7
 
-      - name: Install uv and Python 3.11
+      - name: Install uv and Python 3.15
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          python-version: "3.11"
+          python-version: "3.15"
 
       - name: Build the package
         run: uv build
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Docker build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
