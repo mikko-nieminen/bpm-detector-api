@@ -1,0 +1,8 @@
+.venv
+uv.lock
+renovate.json
+README.md
+LICENSE
+.github
+.idea
+.gitignore
