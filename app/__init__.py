@@ -1,1 +1,1 @@
-"""BMP detector API."""
+"""BPM detector API."""
