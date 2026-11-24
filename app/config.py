@@ -5,5 +5,6 @@ class Settings(BaseSettings):
 
     app_name: str = "bpm-detector-api"
     app_description: str = "BPM Detector API - detects the tempo of an audio file"
+    app_version: str = "0.2.0"
 
 settings = Settings()
