@@ -14,8 +14,11 @@ ALLOWED_EXTENSIONS = {".wav", ".mp3", ".flac", ".ogg", ".m4a", ".aac", ".aiff", 
 
 @router.get("/health", response_model=HealthResponse)
 def health() -> HealthResponse:
-    return HealthResponse(status="ok", app_name=settings.app_name)
-
+    return HealthResponse(
+        status="ok",
+        app_name=settings.app_name,
+        version=settings.app_version,
+    )
 
 @router.post("/v1/detect", response_model=TempoResponse)
 async def detect(file: UploadFile = File(...)) -> TempoResponse:
