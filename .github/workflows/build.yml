@@ -1,10 +1,15 @@
-name: Build
+name: Build and test
 
 on:
   push:
     branches:
       - main
   pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+  id-token: write   # Needed for Codecov
 
 jobs:
   build:
@@ -21,7 +26,40 @@ jobs:
       - name: Build the package
         run: uv build
 
-  image:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install uv and Python 3.15
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.15"
+
+      - name: Run tests with coverage
+        run: |
+            uv run pytest \
+              --cov=app \
+              --cov-report=term-missing \
+              --cov-report=html:htmlcov \
+              --cov-report=xml:coverage.xml
+
+      - name: Upload HTML coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: htmlcov/
+          retention-days: 14
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          files: ./coverage.xml
+          fail_ci_if_error: true
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+  build_image:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repository
