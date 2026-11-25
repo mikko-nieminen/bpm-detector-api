@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-25
+
+### Added
+
+- Create unit tests for `/health` endpoint.
+- Necessary library dependencies for unit testing using `pytest`, `pytest-cov` and `httpx`.
+- Update workflow with `test` job which executes testing and generates coverage report to `Codecov` tool.
+
 ## [0.2.0] - 2026-11-24
 
 ### Added
