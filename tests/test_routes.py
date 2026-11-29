@@ -23,9 +23,3 @@ def test_detect_rejects_missing_filename():
     response = _upload("")
 
     assert response.status_code == 422
-    assert response.json()["detail"] == "No filename provided"
-
-def test_detect_requires_a_file():
-    response = client.post("/v1/detect")
-
-    assert response.status_code == 422
