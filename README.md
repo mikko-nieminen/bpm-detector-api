@@ -1,5 +1,7 @@
 # bpm-detector-api
 
+[![Build](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/build.yml/badge.svg)](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/build.yml)
+[![Test](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/test.yml/badge.svg)](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/test.yml)
 [![codecov](https://codecov.io/github/mikko-nieminen/bpm-detector-api/graph/badge.svg?token=BTKXUUD6R6)](https://codecov.io/gh/mikko-nieminen/bpm-detector-api)
 
 REST API that estimates the tempo of an uploaded audio file in beats per minute (BPM). Detection uses [librosa](https://librosa.org/) Python library. The service is a [FastAPI](https://fastapi.tiangolo.com/) app, packaged with [uv](https://docs.astral.sh/uv/) and shipped as a Docker image.
@@ -83,7 +85,7 @@ The image runs `uvicorn` as a non-root user and listens on port `8000`.
 uv run pytest --cov=app --cov-report=term-missing
 ```
 
-GitHub Actions builds the package, runs the tests, uploads coverage to Codecov, and builds the Docker image without pushing it.
+The Build workflow builds the package and the Docker image. The Test workflow runs the tests and uploads coverage to Codecov.
 
 ## License
 
