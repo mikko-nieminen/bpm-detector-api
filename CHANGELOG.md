@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-29
+
+### Added
+
+- Push container image to GHCR.
+- CI/GH workflow improvements.
+
 ## [0.2.1] - 2026-11-25
 
 ### Added
