@@ -22,7 +22,7 @@ def _upload(filename: str, content: bytes = b"audio-bytes"):
 def test_detect_rejects_missing_filename():
     response = _upload("")
 
-    assert response.status_code == 400
+    assert response.status_code == 422
     assert response.json()["detail"] == "No filename provided"
 
 def test_detect_requires_a_file():
