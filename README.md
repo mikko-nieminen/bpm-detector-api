@@ -1,14 +1,14 @@
 # bpm-detector-api
 
-[![Build](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/build.yaml/badge.svg)](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/build.yaml)
-[![Test](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/test.yaml/badge.svg)](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/test.yaml)
+[![CI](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/build.yaml/badge.svg)](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/build.yaml?query=branch%3Amain)
+[![Tests](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/test.yaml/badge.svg)](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/test.yaml?query=branch%3Amain)
 [![codecov](https://codecov.io/github/mikko-nieminen/bpm-detector-api/graph/badge.svg?token=BTKXUUD6R6)](https://codecov.io/gh/mikko-nieminen/bpm-detector-api)
 
-REST API that estimates the tempo of an uploaded audio file in beats per minute (BPM). Detection uses [librosa](https://librosa.org/) Python library. The service is a [FastAPI](https://fastapi.tiangolo.com/) app, packaged with [uv](https://docs.astral.sh/uv/) and shipped as a Docker image.
+REST API for estimating the tempo of an uploaded audio file in beats per minute (BPM). Detection uses [librosa](https://librosa.org/) Python library. The service is a [FastAPI](https://fastapi.tiangolo.com/) app, packaged with [uv](https://docs.astral.sh/uv/) and shipped as a Docker image.
 
 ## Requirements
 
-- Python 3.15.2
+- Python 3.1
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ## Run locally
@@ -18,15 +18,7 @@ uv sync
 uv run uvicorn app.main:app --reload
 ```
 
-The API listens on `http://127.0.0.1:8000`. Interactive docs are at `/docs`.
-
-Optional settings come from the environment or a `.env` file:
-
-| Variable | Default |
-| --- | --- |
-| `APP_NAME` | `bpm-detector-api` |
-| `APP_DESCRIPTION` | `BPM Detector API - detects the tempo of an audio file` |
-| `APP_VERSION` | `0.2.1` |
+The API listens on `http://127.0.0.1:8000`. Interactive Swagger UI docs are at `/docs`.
 
 ## API
 
@@ -40,7 +32,7 @@ curl http://127.0.0.1:8000/health
 {
   "status": "ok",
   "app_name": "bpm-detector-api",
-  "version": "0.2.1"
+  "version": "0.4.0"
 }
 ```
 
