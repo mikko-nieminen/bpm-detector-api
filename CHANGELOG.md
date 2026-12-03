@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-03
+
+### Added
+
+- Automerge minor and patch Renovate updates once CI and Test workflows pass.
+
+### Changed
+
+- Scope the CI and test badges to the main branch.
+- Update `FastAPI` to `0.165.1`, `pydantic-settings` to `2.16.4`, and the `setup-uv` action to `10.4.2`.
+
 ## [0.3.0] - 2026-11-29
 
 ### Added
