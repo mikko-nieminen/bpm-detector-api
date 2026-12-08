@@ -10,7 +10,7 @@ dependencies = [
     "fastapi==0.165.2",
     "pydantic==2.14.4",
     "pydantic-settings==2.16.4",
-    "uvicorn[standard]==0.55.0",
+    "uvicorn[standard]==0.56.0",
     "librosa==1.0.1",
     "python-multipart==0.0.34",
     "httpx==0.29.0",
