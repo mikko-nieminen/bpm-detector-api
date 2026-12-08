@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-08
+
+### Fixed
+
+- Sync the version returned by `/health` and OpenAPI with the package version.
+
+### Changed
+
+- Reword the OpenAPI description to say the API estimates tempo in beats per minute.
+
 ## [0.4.0] - 2026-12-03
 
 ### Added
