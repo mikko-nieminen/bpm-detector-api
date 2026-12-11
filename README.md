@@ -4,11 +4,11 @@
 [![Tests](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/test.yaml/badge.svg)](https://github.com/mikko-nieminen/bpm-detector-api/actions/workflows/test.yaml?query=branch%3Amain)
 [![codecov](https://codecov.io/github/mikko-nieminen/bpm-detector-api/graph/badge.svg?token=BTKXUUD6R6)](https://codecov.io/gh/mikko-nieminen/bpm-detector-api)
 
-REST API for estimating the tempo of an uploaded audio file in beats per minute (BPM). Detection uses [librosa](https://librosa.org/) Python library. The service is a [FastAPI](https://fastapi.tiangolo.com/) app, packaged with [uv](https://docs.astral.sh/uv/) and shipped as a Docker image.
+REST API for estimating the tempo of an uploaded audio file in beats per minute (BPM). Detection uses [librosa](https://librosa.org/) Python library, the service is a [FastAPI](https://fastapi.tiangolo.com/) app, packaged with [uv](https://docs.astral.sh/uv/) and shipped as a Docker image.
 
 ## Requirements
 
-- Python 3.1
+- Python 3.15
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ## Run locally
@@ -32,7 +32,7 @@ curl http://127.0.0.1:8000/health
 {
   "status": "ok",
   "app_name": "bpm-detector-api",
-  "version": "0.4.0"
+  "version": "0.4.3"
 }
 ```
 
@@ -76,6 +76,8 @@ The image runs `uvicorn` as a non-root user and listens on port `8000`.
 ```bash
 uv run pytest --cov=app --cov-report=term-missing
 ```
+
+## GitHub CI/CD
 
 The Build workflow builds the package and the Docker image. The Test workflow runs the tests and uploads coverage to Codecov.
 
