@@ -79,7 +79,9 @@ uv run pytest --cov=app --cov-report=term-missing
 
 ## GitHub CI/CD
 
-The Build workflow builds the package and the Docker image. The Test workflow runs the tests and uploads coverage to Codecov.
+The [Build](./.github/workflows/build.yaml) workflow builds the package and the Docker image. The [Test](./.github/workflows/test.yaml) workflow runs the tests and uploads coverage report to Codecov.
+
+[Renovate bot](https://docs.renovatebot.com/) keeps dependencies up to date (configuration is in [renovate.json](renovate.json)). Minor and patch updates are merged automatically once the Build and Test workflows pass. Major updates stay open for review.
 
 ## License
 
