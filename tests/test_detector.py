@@ -46,11 +46,3 @@ def test_detect_tempo_matches_a_steady_click_track(tmp_path: Path, bpm: float):
     assert detection.sample_rate == sample_rate
     assert detection.duration_seconds == pytest.approx(12.0, abs=0.05)
     assert detection.tempo_bpm == pytest.approx(bpm, abs=2.0)
-
-
-# def test_detect_tempo_rejects_silence(tmp_path: Path):
-#     path = tmp_path / "silence.wav"
-#     _write_wav(path, np.zeros(22050, dtype=np.float32), 22050)
-#
-#     with pytest.raises(AudioDetectionError):
-#         detect_tempo(path)
