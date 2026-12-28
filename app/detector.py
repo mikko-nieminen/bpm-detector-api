@@ -6,7 +6,6 @@ import numpy as np
 
 HOP_LENGTH = 512
 FRAME_LENGTH = 2048
-BLOCK_LENGTH = 256 # Frames per block — increase for speed, decrease for lower peak memory
 
 
 class AudioDetectionError(Exception):
@@ -27,34 +26,24 @@ def detect_tempo(path: Path) -> TempoDetection:
     if duration == 0:
         raise AudioDetectionError("Audio file is empty or could not be decoded")
 
-    stream = librosa.stream(
+    samples, loaded_sample_rate = librosa.load(
         path,
-        block_length=BLOCK_LENGTH,
-        frame_length=FRAME_LENGTH,
-        hop_length=HOP_LENGTH,
+        sr=None,
         mono=True,
-        fill_value=0,
     )
+    if loaded_sample_rate != sample_rate:
+        raise AudioDetectionError("Could not determine a consistent audio sample rate")
 
-    onset_envelopes = []
-    for block in stream:
-        if len(block) == 0:
-            continue
-
-        onset_env = librosa.onset.onset_strength(
-            y=block,
-            sr=sample_rate,
-            hop_length=HOP_LENGTH,
-            n_fft=FRAME_LENGTH,
-            center=False,
-        )
-        if onset_env.size > 0:
-            onset_envelopes.append(onset_env)
-
-    if not onset_envelopes:
+    onset_env_full = librosa.onset.onset_strength(
+        y=samples,
+        sr=sample_rate,
+        hop_length=HOP_LENGTH,
+        n_fft=FRAME_LENGTH,
+        center=False,
+    )
+    if onset_env_full.size == 0:
         raise AudioDetectionError("Could not extract onset information from audio")
 
-    onset_env_full = np.concatenate(onset_envelopes)
     tempo = librosa.feature.tempo(
         onset_envelope=onset_env_full,
         sr=sample_rate,
