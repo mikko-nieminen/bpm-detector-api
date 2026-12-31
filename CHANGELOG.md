@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-31
+
+### Changed
+
+- Librosa update to 1.1.0.
+- Improve tempo detection.
+
 ## [0.4.3] - 2026-12-14
 
 ### Added
